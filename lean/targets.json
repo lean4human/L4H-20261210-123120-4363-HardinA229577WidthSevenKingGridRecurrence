@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-123120-4363-HardinA229577WidthSevenKingGridRecurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $n$, let $a(n)$ count colourings of an $n\\times 7$ rectangular array with colours in $\\{0,1,2,3\\}$. Join each pair of neighbouring cells horizontally, vertically or along either diagonal, and count each resulting bond once. A colouring contributes if exactly one bond is monochromatic and the colours first appear in increasing order when the cells are read row by row, from left to right in each row.\n\nDoes the empirical recurrence in OEIS A229577 hold for every integer $n>7$?\n$$\na(n)=6a(n-1)-13a(n-2)+12a(n-3)-4a(n-4).\n$$",
+          "title": "OEIS A229577 recurrence for one-defect four-colourings of an n × 7 king grid",
+          "value": "The recurrence determines every exact strip count from height 8 onward from the earlier counts of this finite colouring model."
+        },
+        "zh": {
+          "statement": "对正整数 $n$，令 $a(n)$ 为 $n\\times 7$ 矩形方格阵列中符合下述条件的着色数，颜色取自 $\\{0,1,2,3\\}$。把横向、纵向和两种对角方向相邻的格子连成边，每条边只计一次。仅当恰有一条边的两端同色，且逐行从左到右读出格子时各种颜色按标号递增的顺序首次出现，该着色才计入。\n\nOEIS A229577 给出的经验递推是否对每个整数 $n>7$ 都成立？\n$$\na(n)=6a(n-1)-13a(n-2)+12a(n-3)-4a(n-4).\n$$",
+          "title": "OEIS A229577：七列王步网格的单缺陷四色着色递推",
+          "value": "这条递推用较低高度的精确计数确定了该有限着色模型从高度 8 起的每一项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A229577, FORMULA, first item: “Empirical: a(n) = 6*a(n-1) - 13*a(n-2) + 12*a(n-3) - 4*a(n-4) for n>7.” NAME defines the colourings and OFFSET gives the starting index 1. AUTHOR credits R. H. Hardin for the entry on 26 September 2013.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin authored the OEIS entry defining the sequence. The first FORMULA item is an unsigned empirical recurrence. TrureTuring proves the complete recurrence at the fixed declaration HardinA229577.result. The second FORMULA item is a generating-function proposal credited separately to Colin Barker.",
+        "revision": "435d0a1036ba3d62e424a4301b49cc97f88a19c0",
+        "sha256": "c21d92516f6bc95d8ce5dc2c89b75ef7af949d891c2200b45995c752ae8cf43c"
+      },
+      "state": "preparing",
+      "target_digest": "23ba759080c39bb668e938124d3693a164d61c0038a75922286c46cd572cec5a"
+    }
+  }
 }
