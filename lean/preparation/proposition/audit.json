@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "OEIS OFFSET 1,1 starts the sequence at height one. The target starts at height eight, and its four successive lags stay at heights four or above.",
+      "clause": "grid-and-palette",
+      "conclusion": "The count is the cardinality of the finite set of functions retained by the unique-defect and canonical-colour filters.",
+      "definitions": "A colouring is a function from the row and column indices in Fin n × Fin k to Fin 4. At k = 7 this has exactly the source rectangle and palette.",
+      "dependencies": "Mathlib supplies the finite types, function-space enumeration and Finset.card. The target defines the counting function explicitly.",
+      "hypotheses": "The width stays fixed at seven in every occurrence of the count. The finite function type requires one colour per cell and admits any available label.",
+      "nonvacuity": "The finite function type has elements at every asserted height. The two subsequent predicates select the eligible entries of that finite universe.",
+      "quantifiers": "The indexing variable ranges over positive integers in the OEIS count. The target uses a natural height and its strict cutoff places every term in this domain.",
+      "scope_and_credit": "The geometry and palette come from the A229577 NAME field. The AUTHOR line credits R. H. Hardin for the OEIS entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A height-one strip has no vertical or diagonal bonds. At width seven, its six horizontal bonds stay inside the rectangle.",
+      "clause": "king-bonds",
+      "conclusion": "Each unordered king-neighbour pair determines one orientation and one starting position, so it is counted once.",
+      "definitions": "Horizontal bonds use a column successor, vertical bonds use a row successor, and the two diagonal constructors use both successors with opposite placements.",
+      "dependencies": "The local left and right index constructors give endpoints i and i + 1. The Mathlib omega tactic justifies their bounds.",
+      "hypotheses": "The free boundary assumption is enforced by Fin (n - 1) and Fin (k - 1) for coordinates requiring a successor.",
+      "nonvacuity": "Each queried rectangle has horizontal bonds and complete two-by-two cells, so all four orientations are present.",
+      "quantifiers": "The constructors enumerate neighbouring pairs at every row and column where the required endpoint indices exist.",
+      "scope_and_credit": "A229577 NAME explicitly lists horizontal, vertical, diagonal and antidiagonal connectivity for the finite array.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The uniqueness condition rejects both a colouring with zero monochromatic bonds and a colouring with multiple monochromatic bonds.",
+      "clause": "unique-monochromatic-bond",
+      "conclusion": "A colouring contributes one to the count exactly when it meets both filters, implementing the source’s single mistake condition.",
+      "definitions": "The four branches of hardinA229577Mono test equality of the colours at the two endpoints of the encoded bond.",
+      "dependencies": "The target uses the local finite bond type, local endpoint equality and Lean’s unique existence predicate.",
+      "hypotheses": "Membership requires a witness for the monochromatic bond and uniqueness among all bonds, together with the normalization predicate.",
+      "nonvacuity": "At height one the row 0, 0, 1, 0, 1, 0, 1 gives a canonical colouring with one monochromatic horizontal bond.",
+      "quantifiers": "For each candidate colouring, the existential uniqueness quantifier ranges over the full type of bonds of its rectangle.",
+      "scope_and_credit": "The single-defect condition interprets the words “exactly one mistake” in the OEIS NAME description of the count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first cell must have colour zero. When the largest used label is b, the used labels form precisely the initial segment from zero through b.",
+      "clause": "row-major-canonical-colours",
+      "conclusion": "Renaming the distinct used colours in order of their first appearances gives a unique representative for each relabelling class at fixed cell positions.",
+      "definitions": "The inverse of finProdFinEquiv reads the product of row and column indices in row-major order, with the column index varying fastest.",
+      "dependencies": "Mathlib finProdFinEquiv supplies the row-major index and Fin 4 supplies the order of the colour labels.",
+      "hypotheses": "Whenever a higher label occurs, every smaller colour must already have appeared at a strictly earlier position. Unused higher labels are permitted.",
+      "nonvacuity": "A height-one row using just zero and one can satisfy the rule, as in the single-defect example above. Surjectivity is unnecessary for the count definition.",
+      "quantifiers": "For every word position i and every colour b smaller than the colour there, there is a strictly earlier position j carrying b.",
+      "scope_and_credit": "The row-major condition is the interpretation of “colors introduced in row-major 0..3 order” in the OEIS NAME field.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Height eight is included and height seven is outside the recurrence range. Height eight uses the counts at heights seven, six, five and four.",
+      "clause": "universal-threshold",
+      "conclusion": "The target asserts the affirmative universal recurrence asked about in the manuscript, in the direction used by the proposed wishpool_solution.",
+      "definitions": "The implication under the universal height binder scopes the threshold over the entire recurrence equality at constant width seven.",
+      "dependencies": "The bound and all lag indices use natural-number order and subtraction. Each lag stays positive by the published bound.",
+      "hypotheses": "The hypothesis is strict and imposes only the applicable height range. The count definitions determine the terms on both sides.",
+      "nonvacuity": "The condition is satisfiable at height eight and at every subsequent natural height. It imposes a genuine family of equalities.",
+      "quantifiers": "Every integer height greater than seven corresponds uniquely to a natural height satisfying 7 < n in the target.",
+      "scope_and_credit": "The strict threshold comes from the unsigned empirical first FORMULA item of A229577, also listed in column seven of A229578.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 8 all four natural lag indices are defined without truncation. Every subtraction between count terms takes place in the integers.",
+      "clause": "integer-four-lag-recurrence",
+      "conclusion": "The current-height term equals the linear combination with lag coefficients +6, -13, +12 and -4 in that order.",
+      "definitions": "Each occurrence of a is the same width-seven count at height n or at one of its four lagged heights.",
+      "dependencies": "The frozen target uses its own count and integer casts from Mathlib. The fixed TrureTuring theorem is a separate source of the proof.",
+      "hypotheses": "The manuscript defines the count by free boundaries, one monochromatic bond and first-appearance normalization. The counts are cast to integers before arithmetic.",
+      "nonvacuity": "Each term is the cardinality of a well-defined finite set. The source supplies a sequence of such counts beginning at height one.",
+      "quantifiers": "The literal equality applies uniformly to every natural n satisfying the source’s strict lower bound.",
+      "scope_and_credit": "The formula is unsigned and empirical in A229577. The distinct next FORMULA line carries Colin Barker’s generating-function credit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "83b1b3bd6239f69a62b6685f56fd415f2e94e06bfe3d2126af5da295a0d63a8c",
+  "repository": "lean4human/L4H-20261210-123120-4363-HardinA229577WidthSevenKingGridRecurrence",
+  "reviewer_operation": "site-review-gVsuSXmsFZQzWpFjypVPeTLPycP3kamIzvIaPftEauo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived A229577 NAME, OFFSET and first FORMULA item give the grid, palette, one-defect and first-appearance conditions, the index domain and the empirical equality. The frozen manuscript and Lean cover those conditions and the strict height bound for all four lagged counts. A229578 column seven repeats this equality. The signed second FORMULA item is Barker’s distinct generating-function claim.",
+  "source_digest": "c21d92516f6bc95d8ce5dc2c89b75ef7af949d891c2200b45995c752ae8cf43c",
+  "target_id": "proposition"
+}
