@@ -24,6 +24,30 @@
           "value": "这条递推用较低高度的精确计数确定了该有限着色模型从高度 8 起的每一项。"
         }
       },
+      "review": {
+        "boundary_cases": "The first included height is eight and its oldest lag has height four. Each endpoint in a bond lies inside the rectangle, with free boundaries in both directions.",
+        "correspondence": {
+          "conclusion": "At width seven, the current count equals the linear combination of counts at the four immediately preceding heights with coefficients 6, -13, 12 and -4 over the integers.",
+          "correspondence": "Fin n × Fin 7 indexes the cells. The four local bond constructors encode the four neighbour orientations. The same cut-off and signed lag coefficients appear in the frozen Lean equality.",
+          "definitions": "The target filters maps to Fin 4 on an n-by-seven array by exactly one equal-colour king bond and canonical first appearances in row-major order.",
+          "hypotheses": "The rectangle uses free boundaries and fixed cell positions. The palette allows unused colours. The sole recurrence hypothesis on its height is 7 < n.",
+          "reviewer": "site-review-gVsuSXmsFZQzWpFjypVPeTLPycP3kamIzvIaPftEauo",
+          "scope": "The claim covers the first FORMULA item of A229577, repeated as column seven of A229578. Barker’s generating function and the other six columns have separate source coordinates.",
+          "source_statement": "A229577 NAME and OFFSET define the sequence starting at one. The unsigned first FORMULA item claims the empirical recurrence at every n greater than seven."
+        },
+        "dependencies": "The frozen file imports Mathlib and defines its own bond model, canonicalization and count. The separately reviewed proof candidate imports the pinned TrureTuring theorem.",
+        "domains": "Heights are natural indices with positive OEIS indexing. Counts are natural cardinalities cast to integers for the equality. The colour codes are the four values of Fin 4.",
+        "evidence": {
+          "audit_sha256": "612a2e84cbd75a6a4cf7061a048a047f470e681eb908d0071c27091ad7225d3a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "83b1b3bd6239f69a62b6685f56fd415f2e94e06bfe3d2126af5da295a0d63a8c"
+        },
+        "nonvacuity": "Eight satisfies the height condition. Each height has a finite array and count, and the width-seven row 0, 0, 1, 0, 1, 0, 1 illustrates the canonical single-defect definition.",
+        "preparer": "site-publication-435d0a1036ba3d62e424a4301b49cc97f88a19c0",
+        "reviewer": "site-review-gVsuSXmsFZQzWpFjypVPeTLPycP3kamIzvIaPftEauo",
+        "source_sha256": "c21d92516f6bc95d8ce5dc2c89b75ef7af949d891c2200b45995c752ae8cf43c",
+        "target_digest": "23ba759080c39bb668e938124d3693a164d61c0038a75922286c46cd572cec5a"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "435d0a1036ba3d62e424a4301b49cc97f88a19c0",
         "sha256": "c21d92516f6bc95d8ce5dc2c89b75ef7af949d891c2200b45995c752ae8cf43c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "23ba759080c39bb668e938124d3693a164d61c0038a75922286c46cd572cec5a"
     }
   }

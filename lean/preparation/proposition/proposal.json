@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$, let $a(n)$ count colourings of an $n\\times 7$ rectangular array with colours in $\\{0,1,2,3\\}$.",
+      "id": "grid-and-palette",
+      "lean_fragment": "noncomputable def hardinA229577Count (n k : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter fun f : Fin n × Fin k → Fin 4 =>\n    (∃! e, hardinA229577Mono f e) ∧ hardinA229577Canonical f).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Join each pair of neighbouring cells horizontally, vertically or along either diagonal, and count each resulting bond once.",
+      "id": "king-bonds",
+      "lean_fragment": "inductive HardinA229577Bond (n k : ℕ)\n  | horizontal (i : Fin n) (j : Fin (k - 1))\n  | vertical (i : Fin (n - 1)) (j : Fin k)\n  | diagonal (i : Fin (n - 1)) (j : Fin (k - 1))\n  | antidiagonal (i : Fin (n - 1)) (j : Fin (k - 1))\n\ndef hardinA229577Left {m : ℕ} (i : Fin (m - 1)) : Fin m :=\n  ⟨i.val, by have h := i.isLt; omega⟩\n\ndef hardinA229577Right {m : ℕ} (i : Fin (m - 1)) : Fin m :=\n  ⟨i.val + 1, by have h := i.isLt; omega⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A colouring contributes if exactly one bond is monochromatic",
+      "id": "unique-monochromatic-bond",
+      "lean_fragment": "(∃! e, hardinA229577Mono f e) ∧ hardinA229577Canonical f).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Unused colours are allowed. The first-appearance convention means that each smaller colour has already appeared when a larger colour is encountered. Cell positions are fixed.",
+      "id": "row-major-canonical-colours",
+      "lean_fragment": "def hardinA229577Canonical {n k : ℕ} (f : Fin n × Fin k → Fin 4) : Prop :=\n  let word : Fin (n * k) → Fin 4 := fun t => f (finProdFinEquiv.symm t)\n  ∀ i b, b < word i → ∃ j, j < i ∧ word j = b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the empirical recurrence in OEIS A229577 hold for every integer $n>7$?",
+      "id": "universal-threshold",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 7 < n →\n    (hardinA229577Count n 7 : ℤ) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\na(n)=6a(n-1)-13a(n-2)+12a(n-3)-4a(n-4).\n$$",
+      "id": "integer-four-lag-recurrence",
+      "lean_fragment": "    (hardinA229577Count n 7 : ℤ) =\n      6 * (hardinA229577Count (n - 1) 7 : ℤ) -\n        13 * (hardinA229577Count (n - 2) 7 : ℤ) +\n        12 * (hardinA229577Count (n - 3) 7 : ℤ) -\n        4 * (hardinA229577Count (n - 4) 7 : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-435d0a1036ba3d62e424a4301b49cc97f88a19c0",
+  "reading": {
+    "en": {
+      "contribution": "The target defines the finite count and states the four-lag integer equality at every height in the source range.",
+      "credit": "R. H. Hardin authored OEIS A229577. The recurrence line is unsigned. The cited TrureTuring declaration proves the recurrence. The separate generating-function line is signed by Colin Barker.",
+      "motivation": "The recurrence determines the normalized single-defect colouring counts on seven-column king grids from earlier heights, starting at height eight.",
+      "statement": "For a positive integer $n$, let $a(n)$ count colourings of an $n\\times 7$ rectangular array with colours in $\\{0,1,2,3\\}$. Join each pair of neighbouring cells horizontally, vertically or along either diagonal, and count each resulting bond once. A colouring contributes if exactly one bond is monochromatic and the colours first appear in increasing order when the cells are read row by row, from left to right in each row.\n\nDoes the empirical recurrence in OEIS A229577 hold for every integer $n>7$?\n$$\na(n)=6a(n-1)-13a(n-2)+12a(n-3)-4a(n-4).\n$$",
+      "title": "OEIS A229577 recurrence for one-defect four-colourings of an n × 7 king grid"
+    },
+    "zh": {
+      "contribution": "冻结目标定义有限着色计数，并在原文规定的每个高度陈述整数上的四步递推等式。",
+      "credit": "R. H. Hardin 是 OEIS A229577 条目作者。递推行无署名。所引 TrureTuring 声明给出递推的证明。另一条生成函数公式由 Colin Barker 署名。",
+      "motivation": "递推用较低高度的计数确定七列王步网格从高度八起的规范单缺陷着色数。",
+      "statement": "对正整数 $n$，令 $a(n)$ 为 $n\\times 7$ 矩形方格阵列中符合下述条件的着色数，颜色取自 $\\{0,1,2,3\\}$。把横向、纵向和两种对角方向相邻的格子连成边，每条边只计一次。仅当恰有一条边的两端同色，且逐行从左到右读出格子时各种颜色按标号递增的顺序首次出现，该着色才计入。\n\nOEIS A229577 给出的经验递推是否对每个整数 $n>7$ 都成立？\n$$\na(n)=6a(n-1)-13a(n-2)+12a(n-3)-4a(n-4).\n$$",
+      "title": "OEIS A229577：七列王步网格的单缺陷四色着色递推"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-123120-4363-HardinA229577WidthSevenKingGridRecurrence",
+  "review_scope": {
+    "boundary_cases": "The first included height is eight and its oldest lag has height four. Each endpoint in a bond lies inside the rectangle, with free boundaries in both directions.",
+    "correspondence": {
+      "conclusion": "At width seven, the current count equals the linear combination of counts at the four immediately preceding heights with coefficients 6, -13, 12 and -4 over the integers.",
+      "correspondence": "Fin n × Fin 7 indexes the cells. The four local bond constructors encode the four neighbour orientations. The same cut-off and signed lag coefficients appear in the frozen Lean equality.",
+      "definitions": "The target filters maps to Fin 4 on an n-by-seven array by exactly one equal-colour king bond and canonical first appearances in row-major order.",
+      "hypotheses": "The rectangle uses free boundaries and fixed cell positions. The palette allows unused colours. The sole recurrence hypothesis on its height is 7 < n.",
+      "reviewer": "site-review-gVsuSXmsFZQzWpFjypVPeTLPycP3kamIzvIaPftEauo",
+      "scope": "The claim covers the first FORMULA item of A229577, repeated as column seven of A229578. Barker’s generating function and the other six columns have separate source coordinates.",
+      "source_statement": "A229577 NAME and OFFSET define the sequence starting at one. The unsigned first FORMULA item claims the empirical recurrence at every n greater than seven."
+    },
+    "dependencies": "The frozen file imports Mathlib and defines its own bond model, canonicalization and count. The separately reviewed proof candidate imports the pinned TrureTuring theorem.",
+    "domains": "Heights are natural indices with positive OEIS indexing. Counts are natural cardinalities cast to integers for the equality. The colour codes are the four values of Fin 4.",
+    "nonvacuity": "Eight satisfies the height condition. Each height has a finite array and count, and the width-seven row 0, 0, 1, 0, 1, 0, 1 illustrates the canonical single-defect definition.",
+    "preparer": "site-publication-435d0a1036ba3d62e424a4301b49cc97f88a19c0",
+    "reviewer": "site-review-gVsuSXmsFZQzWpFjypVPeTLPycP3kamIzvIaPftEauo",
+    "source_sha256": "c21d92516f6bc95d8ce5dc2c89b75ef7af949d891c2200b45995c752ae8cf43c",
+    "target_digest": "23ba759080c39bb668e938124d3693a164d61c0038a75922286c46cd572cec5a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A229577, FORMULA, first item: “Empirical: a(n) = 6*a(n-1) - 13*a(n-2) + 12*a(n-3) - 4*a(n-4) for n>7.” NAME defines the colourings and OFFSET gives the starting index 1. AUTHOR credits R. H. Hardin for the entry on 26 September 2013.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin authored the OEIS entry defining the sequence. The first FORMULA item is an unsigned empirical recurrence. TrureTuring proves the complete recurrence at the fixed declaration HardinA229577.result. The second FORMULA item is a generating-function proposal credited separately to Colin Barker.",
+    "revision": "435d0a1036ba3d62e424a4301b49cc97f88a19c0",
+    "sha256": "c21d92516f6bc95d8ce5dc2c89b75ef7af949d891c2200b45995c752ae8cf43c"
+  },
+  "source_digest": "c21d92516f6bc95d8ce5dc2c89b75ef7af949d891c2200b45995c752ae8cf43c",
+  "sources": {
+    "README.md": {
+      "sha256": "c21d92516f6bc95d8ce5dc2c89b75ef7af949d891c2200b45995c752ae8cf43c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ninductive HardinA229577Bond (n k : ℕ)\n  | horizontal (i : Fin n) (j : Fin (k - 1))\n  | vertical (i : Fin (n - 1)) (j : Fin k)\n  | diagonal (i : Fin (n - 1)) (j : Fin (k - 1))\n  | antidiagonal (i : Fin (n - 1)) (j : Fin (k - 1))\n\ndef hardinA229577Left {m : ℕ} (i : Fin (m - 1)) : Fin m :=\n  ⟨i.val, by have h := i.isLt; omega⟩\n\ndef hardinA229577Right {m : ℕ} (i : Fin (m - 1)) : Fin m :=\n  ⟨i.val + 1, by have h := i.isLt; omega⟩\n\n/-- These four orientations list each bond of the rectangle once. -/\ndef hardinA229577Mono {n k : ℕ} (f : Fin n × Fin k → Fin 4) :\n    HardinA229577Bond n k → Prop\n  | .horizontal i j => f (i, hardinA229577Left j) = f (i, hardinA229577Right j)\n  | .vertical i j => f (hardinA229577Left i, j) = f (hardinA229577Right i, j)\n  | .diagonal i j =>\n      f (hardinA229577Left i, hardinA229577Left j) =\n        f (hardinA229577Right i, hardinA229577Right j)\n  | .antidiagonal i j =>\n      f (hardinA229577Left i, hardinA229577Right j) =\n        f (hardinA229577Right i, hardinA229577Left j)\n\n/-- Every smaller colour already appears earlier in the row-major word. -/\ndef hardinA229577Canonical {n k : ℕ} (f : Fin n × Fin k → Fin 4) : Prop :=\n  let word : Fin (n * k) → Fin 4 := fun t => f (finProdFinEquiv.symm t)\n  ∀ i b, b < word i → ∃ j, j < i ∧ word j = b\n\nnoncomputable def hardinA229577Count (n k : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter fun f : Fin n × Fin k → Fin 4 =>\n    (∃! e, hardinA229577Mono f e) ∧ hardinA229577Canonical f).card\n\n/-- The empirical recurrence in the first FORMULA item of OEIS A229577. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 7 < n →\n    (hardinA229577Count n 7 : ℤ) =\n      6 * (hardinA229577Count (n - 1) 7 : ℤ) -\n        13 * (hardinA229577Count (n - 2) 7 : ℤ) +\n        12 * (hardinA229577Count (n - 3) 7 : ℤ) -\n        4 * (hardinA229577Count (n - 4) 7 : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "23ba759080c39bb668e938124d3693a164d61c0038a75922286c46cd572cec5a"
+  },
+  "target_id": "proposition"
+}
